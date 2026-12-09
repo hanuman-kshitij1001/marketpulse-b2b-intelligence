@@ -2125,7 +2125,7 @@ This checklist distinguishes verified local prerequisites from planned applicati
 | 10. Verify secrets are ignored by Git. | **Pending:** the planned root `.gitignore` does not exist. |
 | 11. Verify Socket.IO connection when notification functionality is implemented. | **Pending:** Socket.IO implementation is not present. |
 
-### Dependency Overview
+### Dependency Overview.
 
 These are intended dependencies from the approved technology decisions, not evidence of installation. Versions are deliberately omitted.
 
