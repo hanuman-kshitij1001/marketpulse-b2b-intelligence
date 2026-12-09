@@ -42,31 +42,50 @@ Exact technical authorization rules remain **To be verified** from implementatio
 
 ## 4. Technology Stack
 
-**Documented requirements and options** (not claims that dependencies are installed):
+**Approved Phase 5.1 technology choices** (selection does not claim the dependencies are installed):
 
-- Primary stack: MongoDB, Express.js, React.js, and Node.js (MERN).
-- Frontend: JavaScript, HTML5, CSS3; Tailwind CSS or Bootstrap; React Router; Axios or Fetch API; Recharts or Chart.js.
-- Backend: Node.js, Express.js, REST APIs, JWT authentication, bcrypt, and Mongoose.
-- Database: MongoDB Atlas or a local MongoDB installation.
-- Additional documented tools/technologies: Git and GitHub, Postman, Socket.IO, and Multer where applicable.
+- Primary stack: MERN — MongoDB Atlas, Express.js, React.js, and Node.js.
+- Application organization: separate `client/` (React + Vite) and `server/` (Node.js + Express.js) applications, organized by feature/module.
+- Frontend: React.js, Vite, JavaScript, Tailwind CSS, React Router, Axios, and Recharts. React built-in state and Context are preferred initially; Redux Toolkit is not included initially.
+- Backend: Node.js, Express.js, JavaScript, REST APIs, and Mongoose, organized as a feature-based Modular Monolith. Requests pass through middleware, routes, controllers, services, and models; modules communicate through direct in-process service calls, with centralized error handling.
+- Authentication and security: JWT (`jsonwebtoken`) in HTTP-only Secure Cookies, `bcryptjs`, Helmet, CORS, and dotenv; cookie and CSRF protections apply.
+- Real-time notifications: Socket.IO on the Express HTTP server, with notification records persisted in MongoDB and delivered to authenticated users.
+- Development tools: npm, Git and GitHub, Postman, and Morgan for HTTP request logging.
+- Multer is conditional and will be introduced only if actual file-upload requirements arise.
 
-Selections between listed alternatives and installed versions are **To be verified**.
+See [architecture.md](architecture.md) for selection rationale, alternatives, and unresolved configuration decisions. Dependency versions and installation status remain **To be verified**.
+
+### Approved Project Structure
+
+The target is one Git repository with independent `client/` (React + Vite) and `server/` (Node.js + Express) applications, each with its own package configuration. No root `package.json` is planned initially. Root-level documentation, the root `.gitignore`, and the existing `.git/` repository are part of the overall structure. Application folders and the root `.gitignore` are target structure only and have not been created; see [architecture.md](architecture.md) for the complete directory trees and conventions.
+
+### Frontend Architecture Summary
+
+The React frontend uses component-based, feature-based organization, centralized React Router routes with shared layouts, and Context with built-in hooks for shared state. Feature API services use a central Axios client for REST communication. Authentication uses browser-managed HTTP-only JWT cookies and protected routes; backend authorization remains authoritative. Socket.IO provides real-time notifications separately from REST request-response communication. Detailed flows and unresolved settings are documented in [architecture.md](architecture.md).
+
+### Phase 5.6 Development Setup Summary
+
+- Verified local baseline: 64-bit Windows, Node.js v24.12.0, npm 11.6.2, Git 2.52.0.windows.1, and VS Code 1.149.1 (x64); Node.js 24.x LTS and npm 11.x are the documented baseline.
+- `client/` and `server/` will be independent npm applications with their own manifests and lockfiles; no root `package.json` is planned initially.
+- The backend connects to MongoDB Atlas using a private `MONGODB_URI`; local environment values are examples, and secrets remain server-side and out of Git.
+- Local development targets Vite at `localhost:5173`, Express at `localhost:5000`, API requests at `/api`, and Socket.IO at `localhost:5000`, using direct URLs with credentialed CORS and no Vite proxy initially.
+- Application setup and integration checks remain planned until the application structure and dependencies exist. See [architecture.md](architecture.md) for scripts, environment examples, dependencies, and the checklist.
 
 ## 5. Prerequisites
 
-The project specification identifies MongoDB (Atlas or local) and the MERN stack. Exact Node.js, package manager, MongoDB, and other tool versions and setup prerequisites are **To be verified** from repository configuration and approved setup instructions.
+The verified local environment is 64-bit Windows, Node.js v24.12.0, npm 11.6.2, Git 2.52.0.windows.1, and VS Code 1.149.1 (x64). Node.js 24.x LTS and npm 11.x are the development baseline. Actual Atlas cluster setup remains pending.
 
 ## 6. Installation
 
-Installation commands and steps are **To be verified**. No package manifest or setup configuration has been verified, so this README does not prescribe commands.
+Application installation has not been performed and no client/server package manifests exist yet. The intended independent npm setup, scripts, and dependency lists are documented in [architecture.md](architecture.md); do not treat them as run or verified commands.
 
 ## 7. Environment Variables
 
-Variable names, purposes, and local configuration steps are **To be verified** from the application configuration. Never commit real secrets or credentials. Use safe example values only when the required variable names are established.
+Proposed frontend and backend variable names and local placeholder values are documented in [architecture.md](architecture.md). Actual credentials and secrets are unconfigured and must never be committed. Vite-prefixed variables are public and must not contain secrets.
 
 ## 8. Running the Application
 
-Development and production commands, required services, ports, and deployment procedure are **To be verified** from repository configuration. No application run command or deployment status is asserted here.
+The target local ports and npm scripts are documented in [architecture.md](architecture.md), but application startup, Atlas connectivity, API calls, authentication, and Socket.IO integration remain unverified until implementation.
 
 ## 9. API Overview
 
